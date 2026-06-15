@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tyson — Leader & Operations Professional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       TOKENS
+    ============================================================ */
+    :root {
+      --bg-deep:      #0d1117;
+      --bg-card:      #141b26;
+      --bg-elevated:  #1b2435;
+      --border:       rgba(255,255,255,0.07);
+      --border-hover: rgba(255,255,255,0.14);
+      --gold:         #c9a84c;
+      --gold-dim:     rgba(201,168,76,0.15);
+      --gold-mid:     rgba(201,168,76,0.35);
+      --text-primary: #e8e4db;
+      --text-secondary:#a09b91;
+      --text-muted:   #5e5a55;
+      --navy:         #1a2540;
+      --display:      'Cormorant Garamond', Georgia, serif;
+      --body:         'Inter', system-ui, sans-serif;
+      --radius:       6px;
+      --radius-lg:    12px;
+      --transition:   0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--body);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--gold-mid); color: var(--bg-deep); }
+
+    a { color: var(--gold); text-decoration: none; transition: opacity var(--transition); }
+    a:hover { opacity: 0.8; }
+
+    img { max-width: 100%; display: block; }
+
+    /* ============================================================
+       GRAIN OVERLAY
+    ============================================================ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--transition), backdrop-filter var(--transition), border-color var(--transition);
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--text-primary); opacity: 1; }
+
+    .nav-resume-btn {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold) !important;
+      border: 1px solid var(--gold-mid);
+      padding: 0.45rem 1.1rem;
+      border-radius: var(--radius);
+      transition: background var(--transition), border-color var(--transition) !important;
+    }
+
+    .nav-resume-btn:hover {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      opacity: 1 !important;
+    }
+
+    /* Mobile hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text-primary);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: rgba(13,17,23,0.97);
+      backdrop-filter: blur(20px);
+      padding: 1.5rem clamp(1.5rem, 5vw, 4rem) 2rem;
+      border-bottom: 1px solid var(--border);
+      z-index: 899;
+      flex-direction: column;
+      gap: 1.25rem;
+      transform: translateY(-10px);
+      opacity: 0;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-menu a {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu a:last-child { border-bottom: none; color: var(--gold); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: clamp(6rem, 12vw, 10rem) clamp(1.5rem, 8vw, 7rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-bg-orb.orb1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+    }
+
+    .hero-bg-orb.orb2 {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(26,37,64,0.5) 0%, transparent 70%);
+      bottom: -50px;
+      left: 30%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-name {
+      font-family: var(--display);
+      font-size: clamp(4rem, 10vw, 8.5rem);
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text-secondary);
+      font-weight: 300;
+      line-height: 1.6;
+      max-width: 540px;
+      margin-bottom: 2.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--gold);
+      color: var(--bg-deep);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.8rem;
+      border-radius: var(--radius);
+      transition: opacity var(--transition), transform var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); color: var(--bg-deep); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.8rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-hover);
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .btn-ghost:hover { border-color: var(--text-muted); color: var(--text-primary); opacity: 1; }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: clamp(1.5rem, 8vw, 7rem);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      z-index: 1;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, transparent, var(--text-muted));
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ============================================================
+       SECTION SHARED
+    ============================================================ */
+    section {
+      padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 8vw, 7rem);
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-heading {
+      font-family: var(--display);
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 2.5rem;
+    }
+
+    .section-heading em { font-style: italic; color: var(--gold); }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about {
+      background: var(--bg-card);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-text strong { color: var(--text-primary); font-weight: 500; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      transition: border-color var(--transition);
+    }
+
+    .stat-card:hover { border-color: var(--border-hover); }
+
+    .stat-number {
+      font-family: var(--display);
+      font-size: 2.6rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       EXPERIENCE TIMELINE
+    ============================================================ */
+    #experience { background: var(--bg-deep); }
+
+    .timeline {
+      position: relative;
+      max-width: 860px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold-mid), transparent);
+    }
+
+    .timeline-entry {
+      position: relative;
+      padding-left: 2.5rem;
+      padding-bottom: 3rem;
+    }
+
+    .timeline-entry:last-child { padding-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -4px;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 3px var(--bg-deep), 0 0 0 4px var(--gold-mid);
+    }
+
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .timeline-date {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .timeline-org {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 500;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.65rem;
+      border-radius: 20px;
+    }
+
+    .timeline-role {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+      line-height: 1.3;
+    }
+
+    .timeline-desc {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+       SKILLS
+    ============================================================ */
+    #skills { background: var(--bg-card); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.75rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .skill-card:hover {
+      border-color: var(--gold-mid);
+      transform: translateY(-2px);
+    }
+
+    .skill-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    .skill-bar-track {
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--gold), rgba(201,168,76,0.5));
+      border-radius: 2px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .skill-pct {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 0.4rem;
+      font-weight: 500;
+    }
+
+    .skill-langs {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.4rem 1rem;
+    }
+
+    .lang-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       CREATIVE
+    ============================================================ */
+    #creative { background: var(--bg-deep); }
+
+    .creative-card {
+      max-width: 700px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+    }
+
+    .creative-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    .creative-card p:last-child { margin-bottom: 0; }
+
+    .clients-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+
+    .client-chip {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-mid);
+      border-radius: 20px;
+      padding: 0.3rem 0.85rem;
+    }
+
+    /* ============================================================
+       EDUCATION & INTERESTS
+    ============================================================ */
+    #education { background: var(--bg-card); }
+
+    .edu-interests-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: start;
+    }
+
+    .edu-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .edu-card:last-child { margin-bottom: 0; }
+
+    .edu-field {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-title {
+      font-family: var(--display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .interests-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .interest-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .interest-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .interest-text strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .interest-text p {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       ATTRIBUTES
+    ============================================================ */
+    #attributes { background: var(--bg-deep); }
+
+    .attributes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .attr-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .attr-card:hover {
+      border-color: var(--gold-mid);
+      transform: translateY(-2px);
+    }
+
+    .attr-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .attr-body {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact { background: var(--bg-card); }
+
+    .contact-inner {
+      max-width: 640px;
+    }
+
+    .contact-inner p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: color var(--transition);
+    }
+
+    .contact-link:hover { color: var(--text-primary); opacity: 1; }
+
+    .contact-link-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      font-size: 1rem;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border);
+      padding: 2rem clamp(1.5rem, 8vw, 7rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    footer .footer-name {
+      font-family: var(--display);
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    /* ============================================================
+       FADE-IN ANIMATION
+    ============================================================ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94),
+                  transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 900px) {
+      .about-grid,
+      .edu-interests-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-name { font-size: clamp(3.5rem, 15vw, 6rem); }
+
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .about-stats { grid-template-columns: 1fr; }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-ghost { width: 100%; justify-content: center; }
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+    ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .fade-in { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAV
+  ============================================================ -->
+  <nav id="main-nav">
+    <div class="nav-logo">Tyson<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Background</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li>
+        <a
+          class="nav-resume-btn"
+          href="CV.pdf"
+          download="Tyson_CV.pdf"
+          aria-label="Download CV"
+        >
+          ↓ Resume
+        </a>
+      </li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" role="navigation">
+    <a href="#about"      onclick="closeMenu()">About</a>
+    <a href="#experience" onclick="closeMenu()">Experience</a>
+    <a href="#skills"     onclick="closeMenu()">Skills</a>
+    <a href="#education"  onclick="closeMenu()">Background</a>
+    <a href="#contact"    onclick="closeMenu()">Contact</a>
+    <a href="CV.pdf" download="Tyson_CV.pdf" onclick="closeMenu()">↓ Download Resume</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg-orb orb1"></div>
+    <div class="hero-bg-orb orb2"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow fade-in">Operations &amp; Leadership</div>
+
+      <h1 class="hero-name fade-in fade-in-delay-1">
+        Ty<em>son</em>
+      </h1>
+
+      <p class="hero-tagline fade-in fade-in-delay-2">
+        Aviation, operations, management. Across every role I have held — from running shifts to leading organisations — the thread has always been the same: making things work, and making sure the people around me are equipped to do the same.
+      </p>
+
+      <div class="hero-actions fade-in fade-in-delay-3">
+        <a
+          class="btn-primary"
+          href="CV.pdf"
+          download="Tyson_CV.pdf"
+        >
+          ↓ Download Resume
+        </a>
+        <a class="btn-ghost" href="#experience">View Experience</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about">
+    <div class="section-label fade-in">About</div>
+    <h2 class="section-heading fade-in fade-in-delay-1">The short version.<br><em>And the honest one.</em></h2>
+
+    <div class="about-grid">
+      <div class="about-text fade-in fade-in-delay-2">
+        <p>
+          I started in community management and worked my way through hospitality, media, aviation, and digital design — not by planning it carefully, but by being willing to step into roles that needed doing and figuring them out. That pattern has repeated itself enough times that I would now call it a method rather than an accident.
+        </p>
+        <p>
+          Since joining Ryanair, I have developed a genuine interest in how data shapes decisions. Performance tracking, trend analysis, understanding why something is working or not — it turns out these are skills I find natural and want to develop seriously. <strong>Law school</strong> has reinforced this: I approach problems analytically now, looking at the facts before forming a view rather than the other way around.
+        </p>
+        <p>
+          I speak English, Chinese, and Japanese. I have led organisations, managed kitchens at pace, handled external communications, and trained incoming staff. I am still relatively early in my career, and I am interested in roles where that means opportunity, not obstacle.
+        </p>
+      </div>
+
+      <div class="about-stats fade-in fade-in-delay-3">
+        <div class="stat-card">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Years Active</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">8</div>
+          <div class="stat-label">Organisations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Languages</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Leadership Roles</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       EXPERIENCE
+  ============================================================ -->
+  <section id="experience">
+    <div class="section-label fade-in">Work Experience</div>
+    <h2 class="section-heading fade-in fade-in-delay-1">Where I have <em>been.</em></h2>
+
+    <div class="timeline">
+
+      <div class="timeline-entry fade-in fade-in-delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">2026 – Present</span>
+          <span class="timeline-org">Ryanair</span>
+        </div>
+        <div class="timeline-role">Cabin Crew Instructor</div>
+        <p class="timeline-desc">
+          Working in commercial aviation on live flights — safety-critical, customer-facing, and completely unforgiving of poor judgment. You learn quickly that composure is not optional. Since stepping into this environment, I have found that the performance and operational data side of aviation is something I am actively pursuing further. Patterns, standards, service metrics — there is real depth there that I want to understand better.
+        </p>
+      </div>
+
+      <div class="timeline-entry fade-in fade-in-delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">2025 – Present</span>
+          <span class="timeline-org">McDonald's Restaurant</span>
+        </div>
+        <div class="timeline-role">Kitchen Manager</div>
+        <p class="timeline-desc">
+          Running kitchen operations during service means managing quality, speed, and people simultaneously under real pressure. This is not abstract management — it is staff coordination in the middle of a busy shift, food quality that has to be right every time, and a service flow that does not stop because something goes wrong. I coordinate across all shifts and work directly within the team, not above it.
+        </p>
+      </div>
+
+      <div class="timeline-entry fade-in fade-in-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">2025 – 2026</span>
+          <span class="timeline-org">Hanami Restaurant</span>
+        </div>
+        <div class="timeline-role">Operations Management</div>
+        <p class="timeline-desc">
+          Supported the daily flow of restaurant operations: team oversight, guest experience, and making sure the workflow held together across a shift. This role put me in direct contact with how customer expectations and back-of-house reality interact — not always smoothly, which is where management earns its place.
+        </p>
+      </div>
+
+      <div class="timeline-entry fade-in fade-in-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">2024 – 2025</span>
+          <span class="timeline-org">BloxDirect</span>
+        </div>
+        <div class="timeline-role">Managing Director</div>
+        <p class="timeline-desc">
+          Led operations and strategic direction of a Roblox-based organisation from the ground up. This included team structure, community growth, and accountability across the whole organisation. Managing Director in any context means the outcomes trace back to you — this was no different. I made decisions, owned them, and the organisation grew under that approach.
+        </p>
+      </div>
+
+      <div class="timeline-entry fade-in fade-in-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">2025</span>
+          <span class="timeline-org">RoMart</span>
+        </div>
+        <div class="timeline-role">Trainer</div>
+        <p class="timeline-desc">
+          Onboarded and trained incoming staff, integrating them into operational procedures and keeping performance standards consistent. Training roles expose the gaps in your own understanding fast — you cannot explain something clearly if you have not understood it yourself.
+        </p>
+      </div>
+
+      <div class="timeline-entry fade-in fade-in-delay-3">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">2024</span>
+          <span class="timeline-org">PRG Group</span>
+        </div>
+        <div class="timeline-role">Journalist</div>
+        <p class="timeline-desc">
+          Produced written content and event coverage. Developed the discipline of reporting facts clearly without editorialising unnecessarily — a habit that has carried forward into how I document processes and communicate with teams.
+        </p>
+      </div>
+
+      <div class="timeline-entry fade-in fade-in-delay-3">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">2024</span>
+          <span class="timeline-org">Essential Market</span>
+        </div>
+        <div class="timeline-role">Public Relations Officer</div>
+        <p class="timeline-desc">
+          Managed external communications and brand representation. Understanding how an organisation presents itself publicly — and why consistency matters — has been relevant in every management role I have held since.
+        </p>
+      </div>
+
+      <div class="timeline-entry fade-in fade-in-delay-3">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">2024</span>
+          <span class="timeline-org">Freshco</span>
+        </div>
+        <div class="timeline-role">Deputy Support Director</div>
+        <p class="timeline-desc">
+          Led the support division, managing escalations and improving team response quality. Handling escalations well is its own skill — it requires calm, clear thinking and a willingness to make a call rather than defer indefinitely.
+        </p>
+      </div>
+
+      <div class="timeline-entry fade-in fade-in-delay-4">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-date">2021 – 2023</span>
+          <span class="timeline-org">Qatar Airways</span>
+        </div>
+        <div class="timeline-role">Director</div>
+        <p class="timeline-desc">
+          Held a senior director-level role, leading teams and driving key organisational objectives. This was where I first took on sustained leadership responsibility — managing not just tasks but the direction of a team over time.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       SKILLS
+  ============================================================ -->
+  <section id="skills">
+    <div class="section-label fade-in">Capabilities</div>
+    <h2 class="section-heading fade-in fade-in-delay-1">What I bring <em>well.</em></h2>
+
+    <div class="skills-grid">
+
+      <div class="skill-card fade-in" data-pct="95">
+        <div class="skill-name">Teamwork &amp; Leadership</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        <div class="skill-pct">95%</div>
+      </div>
+
+      <div class="skill-card fade-in fade-in-delay-1" data-pct="93">
+        <div class="skill-name">Attention to Detail</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        <div class="skill-pct">93%</div>
+      </div>
+
+      <div class="skill-card fade-in fade-in-delay-2" data-pct="92">
+        <div class="skill-name">Communication</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        <div class="skill-pct">92%</div>
+      </div>
+
+      <div class="skill-card fade-in fade-in-delay-1" data-pct="90">
+        <div class="skill-name">Adaptability</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        <div class="skill-pct">90%</div>
+      </div>
+
+      <div class="skill-card fade-in fade-in-delay-2" data-pct="90">
+        <div class="skill-name">Guest Relations</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        <div class="skill-pct">90%</div>
+      </div>
+
+      <div class="skill-card fade-in fade-in-delay-3" data-pct="88">
+        <div class="skill-name">Problem Solving</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        <div class="skill-pct">88%</div>
+      </div>
+
+      <div class="skill-card fade-in fade-in-delay-2" data-pct="87">
+        <div class="skill-name">Time Management</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        <div class="skill-pct">87%</div>
+      </div>
+
+      <div class="skill-card fade-in fade-in-delay-3" data-pct="85">
+        <div class="skill-name">Digital Graphics</div>
+        <div class="skill-bar-track"><div class="skill-bar-fill"></div></div>
+        <div class="skill-pct">85%</div>
+      </div>
+
+    </div>
+
+    <div class="skill-langs fade-in fade-in-delay-2">
+      <div class="lang-tag"><span class="lang-dot"></span> English</div>
+      <div class="lang-tag"><span class="lang-dot"></span> Chinese</div>
+      <div class="lang-tag"><span class="lang-dot"></span> Japanese</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       CREATIVE
+  ============================================================ -->
+  <section id="creative">
+    <div class="section-label fade-in">Creative Work</div>
+    <h2 class="section-heading fade-in fade-in-delay-1">Roblox Digital <em>Graphics.</em></h2>
+
+    <div class="creative-card fade-in fade-in-delay-2">
+      <p>
+        Alongside everything else, I do poster design and graphic art within the Roblox platform. The work applies real principles — composition, colour theory, visual storytelling — to a medium that tends to be underestimated. Done well, it is not that different from any other design discipline.
+      </p>
+      <p>
+        I have worked on commission, as part of group creative projects, and collaboratively. The clients have ranged from community organisations to restaurant brands within the Roblox ecosystem.
+      </p>
+      <div class="clients-row">
+        <span class="client-chip">RoMart</span>
+        <span class="client-chip">Freshco</span>
+        <span class="client-chip">BloxDirect</span>
+        <span class="client-chip">PRG Group</span>
+        <span class="client-chip">Qatar Airways</span>
+        <span class="client-chip">Essential Market</span>
+        <span class="client-chip">Hanami Restaurant</span>
+        <span class="client-chip">McRonald's Restaurant</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       EDUCATION & INTERESTS
+  ============================================================ -->
+  <section id="education">
+    <div class="section-label fade-in">Background</div>
+    <h2 class="section-heading fade-in fade-in-delay-1">Study &amp; <em>Interests.</em></h2>
+
+    <div class="edu-interests-grid">
+      <div class="fade-in fade-in-delay-2">
+        <div class="edu-card">
+          <div class="edu-field">Current Studies</div>
+          <div class="edu-title">Law</div>
+          <p class="edu-desc">
+            Law school has changed how I approach situations more than I expected. Not in a technical sense, but in the habit of looking at evidence before forming a view, applying rules consistently, and understanding that most disputes come down to what can actually be proven rather than what everyone already believes. That kind of thinking has been more useful in management than most formal training.
+          </p>
+        </div>
+      </div>
+
+      <div class="interests-list fade-in fade-in-delay-3">
+
+        <div class="interest-item">
+          <div class="interest-icon">📊</div>
+          <div class="interest-text">
+            <strong>Data &amp; Performance</strong>
+            <p>Since working in aviation, I have developed a real interest in performance tracking, trend analysis, and what operational data can tell you if you know how to read it. I am actively developing this further.</p>
+          </div>
+        </div>
+
+        <div class="interest-item">
+          <div class="interest-icon">🏢</div>
+          <div class="interest-text">
+            <strong>Organisational Structure</strong>
+            <p>I find it genuinely interesting to understand how different departments connect and where the friction points tend to be. Not as a theoretical exercise — as something that makes day-to-day management better.</p>
+          </div>
+        </div>
+
+        <div class="interest-item">
+          <div class="interest-icon">⚖️</div>
+          <div class="interest-text">
+            <strong>Accountability &amp; Decision-Making</strong>
+            <p>How decisions get made, who owns outcomes, and what happens when things go wrong — these questions sit across law and management in a way I find worth thinking about carefully.</p>
+          </div>
+        </div>
+
+        <div class="interest-item">
+          <div class="interest-icon">✏️</div>
+          <div class="interest-text">
+            <strong>Digital Design</strong>
+            <p>Visual design has been a consistent outlet — the process of taking a brief and turning it into something that communicates clearly is something I keep coming back to.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       ATTRIBUTES
+  ============================================================ -->
+  <section id="attributes">
+    <div class="section-label fade-in">How I work</div>
+    <h2 class="section-heading fade-in fade-in-delay-1">Things people <em>notice.</em></h2>
+
+    <div class="attributes-grid">
+      <div class="attr-card fade-in">
+        <div class="attr-title">Approachable Under Pressure</div>
+        <p class="attr-body">Service environments and team leadership both require staying accessible when things are going wrong. I have learned that composure is communicable — when you hold it, others tend to as well.</p>
+      </div>
+      <div class="attr-card fade-in fade-in-delay-1">
+        <div class="attr-title">High Energy, Focused</div>
+        <p class="attr-body">I work at pace and do not need much activation to get started. That said, high energy without direction is just noise — I put effort into making sure momentum is actually pointed somewhere.</p>
+      </div>
+      <div class="attr-card fade-in fade-in-delay-2">
+        <div class="attr-title">Outcome-Oriented</div>
+        <p class="attr-body">I care about whether something actually worked, not just whether it was completed. There is a difference, and in management roles that distinction matters a lot.</p>
+      </div>
+      <div class="attr-card fade-in fade-in-delay-3">
+        <div class="attr-title">Broad Experience</div>
+        <p class="attr-body">Aviation, hospitality, media, community leadership, and digital design are genuinely different worlds. Moving between them has given me a wider frame of reference than staying in one track would have.</p>
+      </div>
+      <div class="attr-card fade-in fade-in-delay-1">
+        <div class="attr-title">Creative &amp; Observant</div>
+        <p class="attr-body">I notice things — in a room, in a team, in a set of numbers. Good observation is underrated in management. You cannot fix what you have not actually seen.</p>
+      </div>
+      <div class="attr-card fade-in fade-in-delay-2">
+        <div class="attr-title">Reliable Under Pressure</div>
+        <p class="attr-body">I have been in enough fast-moving situations — aircraft, busy kitchen service, escalation handling — to know that reliability when it counts is what actually builds trust in a team.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact">
+    <div class="section-label fade-in">Contact</div>
+    <h2 class="section-heading fade-in fade-in-delay-1">Get in <em>touch.</em></h2>
+
+    <div class="contact-inner">
+      <p class="fade-in fade-in-delay-2">
+        I am open to management and operations roles, leadership opportunities, and conversations about anything in that space. The best way to reach me is by email — I respond quickly.
+      </p>
+
+      <div class="contact-links">
+        <a class="contact-link fade-in fade-in-delay-2" href="mailto:txnun88@gmail.com">
+          <div class="contact-link-icon">✉</div>
+          txnun88@gmail.com
+        </a>
+        <a class="contact-link fade-in fade-in-delay-3" href="https://discord.com/users/txnun88" target="_blank" rel="noopener">
+          <div class="contact-link-icon">💬</div>
+          Discord: txnun88
+        </a>
+        <a class="contact-link fade-in fade-in-delay-4" href="https://www.roblox.com/users/search?keyword=7xnvn" target="_blank" rel="noopener">
+          <div class="contact-link-icon">🎮</div>
+          Roblox: 7xnvn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <span class="footer-name">Tyson</span>
+    <p>© 2026 · All rights reserved</p>
+    <a
+      href="CV.pdf"
+      download="Tyson_CV.pdf"
+      style="font-size:0.75rem; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase;"
+    >
+      ↓ Resume
+    </a>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // ── Nav scroll effect ────────────────────────────────────────
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ── Hamburger ────────────────────────────────────────────────
+    const hamburger   = document.getElementById('hamburger');
+    const mobileMenu  = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    // ── Intersection Observer — fade-in & skill bars ─────────────
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        const el = entry.target;
+        el.classList.add('visible');
+
+        // Animate skill bar if present
+        const fill = el.querySelector('.skill-bar-fill');
+        if (fill) {
+          const pct = el.dataset.pct || '0';
+          setTimeout(() => { fill.style.width = pct + '%'; }, 100);
+        }
+
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
